@@ -1,3 +1,11 @@
+## [2.3.2-beta.1](https://github.com/bonanzahq/bonanza/compare/v2.3.1...v2.3.2-beta.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** pin lograge to an eligible release ([076c510](https://github.com/bonanzahq/bonanza/commit/076c510fc67cc93539d9f6b85cfa5585aac90720))
+* **renovate:** repair dashboard configuration [skip ci] ([9c4bad8](https://github.com/bonanzahq/bonanza/commit/9c4bad891a2db622cea4098793e5cbed860d1c73))
+
 ## [2.3.1](https://github.com/bonanzahq/bonanza/compare/v2.3.0...v2.3.1) (2026-11-23)
 
 
