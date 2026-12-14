@@ -65,7 +65,7 @@
                   <% end %>
                 </div>
                 
-                <% unless borrower.tos_accepted %>
+                <% if !borrower.tos_accepted && borrower.email_token.present? %>
                     <div class="line">
                       <%= link_to send_confirm_email_path(borrower.email_token), class: "btn btn-outline-secondary btn-sm", data: { turbo_stream: true } do  %>
                           <span class="icon-before reload">Registrierungsemail erneut senden</span>
