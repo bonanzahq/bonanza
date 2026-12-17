@@ -43,6 +43,7 @@ class ReturnsController < ApplicationController
         end
 
         format.html { redirect_to return_path }
+        format.turbo_stream { redirect_to return_path, status: :see_other }
       end
     end
   end
@@ -54,6 +55,6 @@ class ReturnsController < ApplicationController
     end
 
     def take_back_params
-      params.permit(:quantity)
+      params.permit(:quantity, :note).to_h.merge(condition: params[:condition])
     end
 end

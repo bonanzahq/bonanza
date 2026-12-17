@@ -43,6 +43,7 @@
         <div class="left">
           <div class="identifier <%= item_history.condition %>" title="<%= t(item_history.condition, :scope => 'condition') %>">
             <%= "#{item_history.quantity} x" if item_history.quantity %>
+            <%= t(item_history.condition, scope: :condition) if item_history.condition.present? %>
           </div>
           <%= item_history.note %>
         </div>
@@ -55,7 +56,7 @@
     </div>
   <% end %>
 
-  <% if item_history.note %>
+  <% if item_history.note && item_history.status != "returned" %>
     <div class="body">
       <div class="item">
         <div class="left">

@@ -9,6 +9,13 @@ class LineItem < ApplicationRecord
   validates :quantity, numericality: { only_integer: true }
 
   def take_back(params)
+    condition = params[:condition]
+    if !condition.nil? && (!condition.is_a?(String) || (condition.present? && !ItemHistory.conditions.key?(condition)))
+      errors.add(:base, "Zustand ist ungültig.")
+      return false
+    end
+    condition = condition.presence
+
     begin
       ActiveRecord::Base.transaction do
         raise "Menge wurde nicht angegeben." unless params[:quantity].present?
@@ -22,9 +29,11 @@ class LineItem < ApplicationRecord
         # raise "Für Artikel mit Seriennummer muss der Zustand angegeben werden." if item.uid.present? && params[:condition].nil?
 
         item.quantity += params[:quantity]
-        # item.condition = params[:condition] if params[:condition].present?
+        item.condition = condition if condition
         # item.comment = params[:comment] if params[:comment].present?
         item.current_line_item = self
+        item.return_condition = condition
+        item.return_note = params[:note].presence
         item.status = "returned"
         item.save!
 

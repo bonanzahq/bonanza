@@ -4,23 +4,23 @@
     <div class="line">
         <span class="fw-bold"><%= line_item.item.parent_item.name %></span>
     </div>
-    <div class="line">
+    <div class="line flex-wrap">
     <div class="left">
         <%= line_item.item.uid %>
     </div>
 
 <% else %>
 <div class="item">
-    <div class="line">
+    <div class="line flex-wrap">
         <div class="left">
             <%= "#{line_item.quantity.to_s}x <span class='fw-bold'>#{line_item.item.parent_item.name}</span>".html_safe %>
         </div>
 <% end %>
         
-        <%= form_tag take_back_path, data: { turbo_frame: "_top"} do %>
+        <%= form_tag take_back_path, class: "w-100", data: { turbo_frame: "_top"} do %>
             <%= hidden_field_tag(:line_item_id, line_item.id) %>
     
-            <div class="right">
+            <div class="right flex-wrap align-items-end">
                 <% if can? :take_back, line_item %>
                     <% if line_item.returned_at.nil? %>
                         <% if line_item.item.uid.blank? %>
@@ -28,6 +28,14 @@
                         <% else %>
                             <input type="hidden" class="form-control" name="quantity" value="1">
                         <% end %>
+                        <div class="flex-grow-1">
+                            <%= label_tag "return_note_#{line_item.id}", "Notiz", class: "form-label" %>
+                            <%= text_field_tag :note, nil, id: "return_note_#{line_item.id}", class: "form-control w-100 text-start" %>
+                        </div>
+                        <div>
+                            <%= label_tag "return_condition_#{line_item.id}", "Zustand", class: "form-label" %>
+                            <%= select_tag :condition, options_for_select(ItemHistory.conditions.keys.map { |condition| [t(condition, scope: :condition), condition] }), id: "return_condition_#{line_item.id}", include_blank: "Keine Angabe", class: "form-select" %>
+                        </div>
                         <%= button_tag "abschicken", type: "submit", class: "icon return" %>
                     <% else %>
                         zurückgegeben

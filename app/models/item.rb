@@ -8,6 +8,8 @@ class Item < ApplicationRecord
 	enum :condition, { flawless: 0, flawed: 1, broken: 2 }
   enum :status, { available: 0, lent: 1, returned: 2, unavailable: 3, deleted: 4 }
 
+  attr_accessor :return_condition, :return_note
+
   validates :quantity, numericality: { only_integer: true }
   validates :quantity, numericality: { greater_than_or_equal_to: 0 }
 
@@ -132,6 +134,10 @@ class Item < ApplicationRecord
       end
 
       if status == "returned"
+        item_history.condition = return_condition if return_condition.present?
+        item_history.note = return_note if return_note.present?
+        self.return_condition = nil
+        self.return_note = nil
         logger.debug("returned? #{id} #{status}")
         reload
         available!
