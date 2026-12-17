@@ -82,6 +82,57 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
     assert_select "p i.text-muted", false, "Should not show 'no results' when no search query given"
   end
 
+  test "borrower state shows an unconfirmed borrower without a token" do
+    lending_id = populate_cart
+    borrower = create(:borrower, email_token: nil)
+    Lending.find(lending_id).update_columns(state: Lending.states[:borrower], borrower_id: borrower.id)
+
+    get checkout_state_path("borrower")
+
+    assert_response :success
+    assert_select "#borrower_#{borrower.id}.warning" do
+      assert_select ".small.text-muted", text: "Registrierung nicht bestätigt"
+      assert_select ".text-danger", text: "Nutzungsbedingungen nicht akzeptiert"
+      assert_select ".add-to-cart.disabled", count: 1
+      assert_select "a", text: "Registrierungsemail erneut senden", count: 0
+    end
+  end
+
+  test "borrower state can resend confirmation for an unconfirmed borrower with a token" do
+    lending_id = populate_cart
+    borrower = create(:borrower, email_token: "checkout-confirmation-token")
+    Lending.find(lending_id).update_columns(state: Lending.states[:borrower], borrower_id: borrower.id)
+
+    get checkout_state_path("borrower")
+
+    assert_response :success
+    assert_select "#borrower_#{borrower.id}.warning" do
+      assert_select ".text-danger", text: "Nutzungsbedingungen nicht akzeptiert"
+      assert_select ".add-to-cart.disabled", count: 1
+      assert_select "a[href='#{send_confirm_email_path(borrower.email_token)}'][data-turbo-stream='true']",
+        text: "Registrierungsemail erneut senden", count: 1
+    end
+
+    assert_enqueued_email_with BorrowerMailer, :confirm_email, params: { borrower: borrower } do
+      get send_confirm_email_path(borrower.email_token), headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    end
+    assert_response :success
+  end
+
+  test "borrower state does not offer confirmation for an accepted borrower with a token" do
+    lending_id = populate_cart
+    borrower = create(:borrower, :with_tos, email_token: "checkout-confirmation-token")
+    Lending.find(lending_id).update_columns(state: Lending.states[:borrower], borrower_id: borrower.id)
+
+    get checkout_state_path("borrower")
+
+    assert_response :success
+    assert_select "#borrower_#{borrower.id}:not(.warning)" do
+      assert_select "button.in-cart", count: 1
+      assert_select "a", text: "Registrierungsemail erneut senden", count: 0
+    end
+  end
+
   test "index rejects skipping to confirmation from borrower" do
     lending_id = populate_cart
     lending = Lending.find(lending_id)
