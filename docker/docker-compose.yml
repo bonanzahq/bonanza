@@ -142,7 +142,7 @@ services:
         max-file: "5"
 
   caddy:
-    image: caddy:2.10.2
+    image: caddy:2.11.8
     restart: unless-stopped
     ports:
       - "8080:8080"
