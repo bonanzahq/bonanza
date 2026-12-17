@@ -90,7 +90,7 @@ services:
     command: ["bundle", "exec", "rake", "solid_queue:start"]
 
   mailpit:
-    image: axllent/mailpit:v1.29.0
+    image: axllent/mailpit:v1.34.1
     restart: unless-stopped
     ports:
       - "8025:8025"
