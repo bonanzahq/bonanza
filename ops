@@ -1,1 +1,1 @@
-{"author":{"id":"cff9ab1d2ee9741039b2a60d90cca378a5320ba753398f6f3df8d03abcebee1b"},"ops":[{"type":8,"timestamp":1797499952,"nonce":"O26/hAnjGO4FVvVZZ/ZVU9t/7Go=","target":"3bdf91a42995c226d1dfbd2c595241380286d1c68c403c4e4735197ca09881ba","new_metadata":{"github-id":"I_kwDORKr0288AAAABpamjPg","github-url":"https://github.com/bonanzahq/bonanza/issues/317"}}]}
+{"author":{"id":"cff9ab1d2ee9741039b2a60d90cca378a5320ba753398f6f3df8d03abcebee1b"},"ops":[{"type":5,"timestamp":1797499961,"nonce":"tWbaQ+yg4c6pd96H7z848OF3tWY=","added":["bug"],"removed":null}]}
