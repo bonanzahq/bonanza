@@ -42,7 +42,7 @@ jobs:
       TEST_DATABASE_PASSWORD: postgres
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install mise
         uses: jdx/mise-action@v2
