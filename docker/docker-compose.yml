@@ -3,7 +3,7 @@
 
 services:
   db:
-    image: postgres:17.7
+    image: postgres:17.11
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
